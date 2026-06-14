@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from "astro:content";
+import CgitLayout from "../../layouts/CgitLayout.astro";
+import { postSlug } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({
+      params: { slug: postSlug(post) },
+      props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<CgitLayout
+  title={post.data.title}
+  description={post.data.description ?? "blog post"}
+  active="posts"
+>
+  <div class="path">/posts/{postSlug(post)}</div>
+  <div class="content article">
+    <h1>{post.data.title}</h1>
+    <table class="commit-info">
+      <tbody>
+        <tr>
+          <th>date</th>
+          <td>{post.data.pubDate.toISOString().slice(0, 10)}</td>
+        </tr>
+        {
+          post.data.updatedDate && (
+            <tr>
+              <th>updated</th>
+              <td>{post.data.updatedDate.toISOString().slice(0, 10)}</td>
+            </tr>
+          )
+        }
+        <tr>
+          <th>tags</th>
+          <td>{post.data.tags.join(", ")}</td>
+        </tr>
+      </tbody>
+    </table>
+    <Content />
+  </div>
+</CgitLayout>

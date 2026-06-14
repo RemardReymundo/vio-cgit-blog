@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import CgitLayout from "../layouts/CgitLayout.astro";
+import { postSlug } from "../lib/posts";
+
+const posts = (await getCollection("posts"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<CgitLayout active="summary">
+  <div class="path">/</div>
+  <div class="content">
+    <table class="list">
+      <thead>
+        <tr>
+          <th>Age</th>
+          <th>Title</th>
+          <th>Tags</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          posts.map((post) => (
+            <tr>
+              <td class="nowrap">{post.data.pubDate.toISOString().slice(0, 10)}</td>
+              <td class="logsubject">
+                <a href={`/posts/${postSlug(post)}/`}>{post.data.title}</a>
+                {post.data.description && <span class="desc"> {post.data.description}</span>}
+              </td>
+              <td>{post.data.tags.join(", ")}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</CgitLayout>

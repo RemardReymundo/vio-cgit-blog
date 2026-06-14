@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import CgitLayout from "../layouts/CgitLayout.astro";
+
+const posts = (await getCollection("posts")).filter((post) => !post.data.draft);
+const tagCounts = new Map<string, number>();
+
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+
+const tags = [...tagCounts.entries()].sort(([a], [b]) => a.localeCompare(b));
+---
+
+<CgitLayout title="tags" description="post tags" active="tags">
+  <div class="path">/tags</div>
+  <div class="content">
+    <table class="list">
+      <thead>
+        <tr>
+          <th>Tag</th>
+          <th>Posts</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          tags.map(([tag, count]) => (
+            <tr>
+              <td class="logsubject">{tag}</td>
+              <td>{count}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</CgitLayout>

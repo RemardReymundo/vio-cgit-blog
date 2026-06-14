@@ -1,0 +1,225 @@
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+}
+
+#cgit {
+  margin: 0;
+  padding: 4px;
+  color: #333;
+  background: #fff;
+  font-family: sans-serif;
+  font-size: 10pt;
+}
+
+#cgit a {
+  color: blue;
+  text-decoration: none;
+}
+
+#cgit a:hover {
+  text-decoration: underline;
+}
+
+#cgit table {
+  border-collapse: collapse;
+}
+
+#header {
+  width: 100%;
+  margin-bottom: 1em;
+}
+
+#header td.logo {
+  width: 96px;
+  vertical-align: top;
+  font-weight: bold;
+}
+
+#header td.main {
+  padding-left: 10px;
+  font-size: 250%;
+  white-space: nowrap;
+}
+
+#header td.main a {
+  color: #000;
+}
+
+#header td.sub {
+  padding-left: 10px;
+  color: #777;
+  border-top: 1px solid #ccc;
+}
+
+.tabs {
+  width: 100%;
+  margin-top: 2em;
+  margin-bottom: 0;
+  border-bottom: 3px solid #ccc;
+}
+
+.tabs td {
+  padding: 0 1em;
+  vertical-align: bottom;
+}
+
+.tabs a {
+  display: inline-block;
+  padding: 2px 0.75em;
+  color: #777;
+  font-size: 110%;
+}
+
+.tabs a.active {
+  color: #000;
+  background: #ccc;
+}
+
+.path {
+  margin: 0;
+  padding: 5px 2em 2px;
+  color: #000;
+  background: #eee;
+}
+
+.content {
+  margin: 0;
+  padding: 2em;
+  border-bottom: 3px solid #ccc;
+}
+
+.list {
+  width: 100%;
+  border: 0;
+}
+
+.list tr {
+  background: #fff;
+}
+
+.list tr:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.list tr:hover {
+  background: #eee;
+}
+
+.list th {
+  padding: 0.1em 0.5em 0.05em;
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: bold;
+}
+
+.list td {
+  padding: 0.1em 0.5em;
+  border: 0;
+}
+
+.logsubject {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.logsubject a {
+  color: #000;
+}
+
+.logsubject a:hover {
+  color: #00f;
+}
+
+.desc {
+  color: #777;
+  font-family: sans-serif;
+  font-weight: normal;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.article {
+  max-width: 860px;
+  line-height: 1.65;
+}
+
+.article h1 {
+  margin: 0 0 1em;
+  font-size: 150%;
+}
+
+.article h2 {
+  margin-top: 1.5em;
+  font-size: 125%;
+}
+
+.article p {
+  margin: 0 0 1em;
+}
+
+.article pre {
+  overflow: auto;
+  padding: 0.75em 1em;
+  border: 1px solid #aaa;
+  background: #f7f7f7;
+}
+
+.article code,
+.article pre {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+
+.commit-info {
+  margin: 0 0 1.5em;
+}
+
+.commit-info th {
+  padding: 0.1em 1em 0.1em 0.1em;
+  text-align: left;
+  vertical-align: top;
+  font-weight: normal;
+}
+
+.commit-info td {
+  padding: 0.1em 1em 0.1em 0.1em;
+}
+
+.footer {
+  margin-top: 0.5em;
+  text-align: center;
+  color: #ccc;
+  font-size: 80%;
+}
+
+.footer a {
+  color: #ccc;
+}
+
+@media (max-width: 640px) {
+  #header td.logo {
+    width: 48px;
+  }
+
+  #header td.main {
+    font-size: 180%;
+    white-space: normal;
+  }
+
+  .tabs td,
+  .content,
+  .path {
+    padding-left: 0.75em;
+    padding-right: 0.75em;
+  }
+
+  .list {
+    font-size: 9pt;
+  }
+}
